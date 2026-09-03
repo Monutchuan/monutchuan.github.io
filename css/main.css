@@ -44,8 +44,9 @@ body {
 }
 
 .top-right {
-    padding-right: 50px;
+    padding-right: 90px;
     text-align: right;
+    position: relative;
 }
 
 .zh-slogan {
@@ -70,6 +71,7 @@ body {
     margin: 0 auto;
     display: flex;
     justify-content: center;
+    align-items: center;
 }
 
 .nav-item {
@@ -77,11 +79,41 @@ body {
     color: white;
     text-decoration: none;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .nav-item:hover,
 .nav-item.active {
     background: #dc2626;
+}
+
+/* 语言切换按钮 */
+.lang-switch {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #374151;
+    background: #f3f4f6;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    border-radius: 50%;
+    border: 1px solid #d1d5db;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.lang-switch:hover {
+    background: #dc2626;
+    color: white;
+    border-color: #dc2626;
 }
 
 /* 主横幅 */
@@ -166,4 +198,491 @@ body {
 .separator {
     color: rgba(255, 255, 255, 0.5);
     font-size: 26px;
+}
+
+/* 工具页面按钮 */
+.tool-list {
+    max-width: 800px;
+    margin: 40px auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.tool-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #1f2937;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: background 0.2s;
+}
+
+.tool-btn:hover {
+    background: #dc2626;
+}
+
+/* 页面头部 */
+.page-header {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    color: #1f2937;
+    margin: 0 0 8px;
+}
+
+.page-sub {
+    color: #6b7280;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* 加载/空状态 */
+.loading, .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6b7280;
+    font-size: 16px;
+}
+
+/* 动态页 - 网格布局 */
+.moment-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.moment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 20px 0;
+}
+
+.moment-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.moment-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.moment-cover {
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+.moment-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.moment-body {
+    padding: 16px;
+}
+
+.moment-title {
+    font-size: 17px;
+    color: #1f2937;
+    margin: 0 0 8px;
+    line-height: 1.4;
+}
+
+.moment-desc {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 0 0 12px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.moment-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+/* 文章页 - 列表布局 */
+.article-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.article-list {
+    padding: 20px 0;
+}
+
+.article-item {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.article-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.article-title {
+    font-size: 20px;
+    color: #1f2937;
+    margin: 0 0 10px;
+}
+
+.article-preview {
+    color: #4b5563;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.article-meta {
+    display: flex;
+    gap: 16px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.article-labels {
+    background: #f3f4f6;
+    padding: 2px 10px;
+    border-radius: 4px;
+}
+
+/* 维基页面样式 */
+.wiki-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.wiki-loading {
+    text-align: center;
+    padding: 80px 20px;
+    color: #6b7280;
+    font-size: 18px;
+}
+
+.wiki-list {
+    padding: 20px 0;
+}
+
+.wiki-search {
+    margin-bottom: 20px;
+}
+
+.wiki-search input {
+    width: 100%;
+    padding: 14px 20px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: white;
+}
+
+.wiki-search input:focus {
+    outline: none;
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.wiki-search input::placeholder {
+    color: #9ca3af;
+}
+
+.wiki-stats {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 16px;
+    padding-left: 4px;
+}
+
+.wiki-pages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+}
+
+.wiki-page-item {
+    background: white;
+    border-radius: 8px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    border: 1px solid #f3f4f6;
+    color: #1f2937;
+    font-size: 15px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wiki-page-item:hover {
+    background: #dc2626;
+    color: white;
+    border-color: #dc2626;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+.wiki-empty,
+.wiki-error {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.wiki-error {
+    color: #dc2626;
+}
+
+/* 页面内容视图 */
+.wiki-content {
+    padding: 20px 0;
+}
+
+.wiki-page-view {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.wiki-page-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f3f4f6;
+}
+
+.wiki-back-btn {
+    background: #f3f4f6;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #374151;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.wiki-back-btn:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.wiki-page-title {
+    font-size: 28px;
+    color: #1f2937;
+    margin: 0;
+    flex: 1;
+}
+
+.wiki-page-body {
+    line-height: 1.8;
+    color: #374151;
+    font-size: 16px;
+}
+
+/* 维基内容样式 */
+.wiki-page-body h1,
+.wiki-page-body h2,
+.wiki-page-body h3,
+.wiki-page-body h4 {
+    margin: 24px 0 12px;
+    color: #1f2937;
+}
+
+.wiki-page-body h2 {
+    font-size: 24px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f3f4f6;
+}
+
+.wiki-page-body h3 {
+    font-size: 20px;
+}
+
+.wiki-page-body p {
+    margin: 12px 0;
+}
+
+.wiki-page-body a {
+    color: #dc2626;
+    text-decoration: none;
+    border-bottom: 1px dashed #dc2626;
+    transition: all 0.2s;
+}
+
+.wiki-page-body a:hover {
+    background: #dc2626;
+    color: white;
+    border-bottom-style: solid;
+}
+
+.wiki-page-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 16px 0;
+    display: block;
+}
+
+.wiki-page-body ul,
+.wiki-page-body ol {
+    margin: 12px 0;
+    padding-left: 24px;
+}
+
+.wiki-page-body li {
+    margin: 6px 0;
+}
+
+.wiki-page-body strong {
+    color: #1f2937;
+}
+
+.wiki-page-body blockquote {
+    border-left: 4px solid #dc2626;
+    margin: 16px 0;
+    padding: 12px 20px;
+    background: #fef2f2;
+    color: #991b1b;
+    border-radius: 0 8px 8px 0;
+}
+
+.wiki-page-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+
+.wiki-page-body td,
+.wiki-page-body th {
+    border: 1px solid #e5e7eb;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+.wiki-page-body th {
+    background: #f9fafb;
+    font-weight: 600;
+}
+
+.wiki-page-categories {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #f3f4f6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.wiki-categories-label {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.wiki-category-tag {
+    background: #f3f4f6;
+    color: #374151;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+}
+
+.wiki-page-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #f3f4f6;
+    text-align: center;
+}
+
+.wiki-source-link {
+    color: #6b7280;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.wiki-source-link:hover {
+    color: #dc2626;
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+    .wiki-pages {
+        grid-template-columns: 1fr;
+    }
+
+    .wiki-page-view {
+        padding: 24px 20px;
+        border-radius: 12px;
+    }
+
+    .wiki-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .wiki-page-title {
+        font-size: 22px;
+    }
+
+    .wiki-page-body {
+        font-size: 15px;
+    }
+}
+
+/* 响应式 - 原有的网格和文章样式 */
+@media (max-width: 600px) {
+    .moment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .article-item {
+        padding: 18px 20px;
+    }
+
+    .article-title {
+        font-size: 17px;
+    }
 }

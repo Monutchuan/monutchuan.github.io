@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="tool.timer">MTC - 计时器</title>
+    <link rel="stylesheet" href="checkin.css">
+</head>
+<body>
+    <!-- 工具顶部导航条 -->
+    <div class="tool-navbar">
+        <a href="../tool.html" class="tool-nav-back" title="返回工具页面" data-i18n-tooltip="tool.back">←</a>
+        <div class="tool-nav-title">
+            <select onchange="window.location.href=this.value">
+                <option value="checkin.html" data-i18n="tool.checkin">自助打卡</option>
+                <option value="now.html" data-i18n="tool.now">现在时间</option>
+                <option value="timer.html" selected data-i18n="tool.timer">计时器</option>
+                <option value="random.html" data-i18n="tool.random">随机抽选</option>
+            </select>
+        </div>
+        <span class="tool-nav-fullscreen" id="fullscreenBtn" onclick="toggleFullscreen()" title="全屏" data-i18n-tooltip="tool.fullscreen">⛶</span>
+    </div>
+
+    <div class="card">
+        <h1 data-i18n="timer.title">计时器</h1>
+        <div class="sub" data-i18n="timer.sub">倒计时工具</div>
+
+        <p style="text-align: center; padding: 40px 0; color: #6b7280;" data-i18n="timer.wip">此功能正在建设中，敬请期待！</p>
+    </div>
+
+    <script src="../js/i18n.js"></script>
+    <script>
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        document.addEventListener('fullscreenchange', function() {
+            const btn = document.getElementById('fullscreenBtn');
+            if (document.fullscreenElement) {
+                btn.title = I18N.t('tool.exitFullscreen');
+            } else {
+                btn.title = I18N.t('tool.fullscreen');
+            }
+        });
+    </script>
+</body>
+</html>

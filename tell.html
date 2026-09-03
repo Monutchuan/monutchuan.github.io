@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page.tell">MTC - 留言</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- 顶部区域 -->
+    <div class="top-bar">
+        <div class="logo-section">
+            <div class="logo">MTC</div>
+            <div class="weather-widget">
+                <span>🌤️</span>
+                <span id="weatherText">加载中...</span>
+            </div>
+        </div>
+        <div class="top-right">
+            <div class="zh-slogan" data-i18n="slogan.zh">新一代的最新选择!</div>
+            <div class="en-slogan" data-i18n="slogan.en">The latest choice of the new generation!</div>
+            <a class="lang-switch" data-lang-switch>EN</a>
+        </div>
+    </div>
+
+    <!-- 主导航-->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a class="nav-item" href="index.html" data-i18n="nav.home">首页</a>
+            <a class="nav-item" href="video.html" data-i18n="nav.video">视频</a>
+            <a class="nav-item" href="server.html" data-i18n="nav.server">服务器</a>
+            <a class="nav-item" href="animation.html" data-i18n="nav.animation">动画</a>
+            <a class="nav-item" href="game.html" data-i18n="nav.game">游戏</a>
+            <a class="nav-item" href="moment.html" data-i18n="nav.moment">动态</a>
+            <a class="nav-item" href="text.html" data-i18n="nav.text">文章</a>
+            <a class="nav-item" href="wiki.html" data-i18n="nav.wiki">维基</a>
+            <a class="nav-item" href="tool.html" data-i18n="nav.tool">工具</a>
+        </div>
+    </nav>
+
+    <!-- 主横幅-->
+    <div class="hero-banner">
+        <div class="banner-content">
+            <img id="bannerImage" src="images/pageNotFound.png" style="width: 200%; max-width: 2000px;">
+        </div>
+    </div>
+
+    <!-- Giscus 留言板 -->
+    <div class="giscus-container">
+        <script src="https://giscus.app/client.js"
+            data-repo="monutchuan/monutchuan.github.io"
+            data-repo-id=""
+            data-category="Announcements"
+            data-category-id=""
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="light"
+            data-lang="zh-CN"
+            crossorigin="anonymous"
+            async>
+        </script>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="bottom-nav">
+        <div class="bottom-nav-container">
+            <a class="bottom-nav-item" href="index.html" data-i18n="nav.main">主站</a>
+            <span class="separator">|</span>
+            <a class="bottom-nav-item" href="tell.html" data-i18n="nav.tell">留言</a>
+            <span class="separator">|</span>
+            <a class="bottom-nav-item" href="money.html" data-i18n="nav.money">氪金</a>
+            <span class="separator">|</span>
+            <a class="bottom-nav-item" href="supply.html" data-i18n="nav.supply">供应</a>
+            <span class="separator">|</span>
+            <a class="bottom-nav-item" href="about.html" data-i18n="nav.about">关于</a>
+        </div>
+    </div>
+    <script src="js/weather.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>
