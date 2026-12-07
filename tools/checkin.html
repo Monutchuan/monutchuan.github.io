@@ -5,6 +5,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title data-i18n-title="tool.checkin">MTC - 自助打卡</title>
     <link rel="stylesheet" href="checkin.css">
+    <style>
+        /* 安全升级横幅：位于顶部导航条下方 */
+        body
+        {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        body > .card
+        {
+            margin: 16px 16px 64px;
+        }
+
+        .security-banner
+        {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 48px;
+            padding: 10px 16px;
+            background: #fff8e6;
+            border-bottom: 1px solid #f0d9a8;
+            color: #8a5a00;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .security-banner-icon
+        {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        body.fullscreen-mode .security-banner
+        {
+            display: none;
+        }
+    </style>
     <script src="qrcode.js"></script>
 </head>
 <body>
@@ -22,6 +70,14 @@
         <span class="tool-nav-fullscreen" id="fullscreenBtn" onclick="toggleFullscreen()" title="全屏" data-i18n-tooltip="tool.fullscreen">⛶</span>
     </div>
 
+    <!-- 安全升级横幅：位于顶部导航条下方 -->
+    <div class="security-banner" role="status">
+        <svg class="security-banner-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3z"></path>
+            <path d="M12 8v4.5M12 15.5h.01"></path>
+        </svg>
+        <span class="security-banner-text" id="securityBannerText">本认证服务即将升级至更安全的门户令牌，届时请手动输入合法获得的令牌。</span>
+    </div>
     <div class="card">
         <h1 data-i18n="checkin.title">自助打卡</h1>
         <div class="sub" data-i18n="checkin.sub">技术由山川实现，且仅限山川本人使用。</div>
@@ -76,6 +132,28 @@
                 btn.title = I18N.t('tool.fullscreen');
             }
         });
+    </script>
+    <script>
+        /* 横幅文案：跟随站点语言（简中 / 英文） */
+        (function ()
+        {
+            var bannerTexts = {
+                zh: '本认证服务即将升级至更安全的门户令牌，届时请手动输入合法获得的令牌。',
+                en: 'This authentication service will be upgraded to the more secure Portal Token. Please manually enter a valid token obtained legitimately.'
+            };
+            function applyBannerText()
+            {
+                var el = document.getElementById('securityBannerText');
+                if (!el) return;
+                var lang = (typeof I18N !== 'undefined' && I18N.currentLang) ? I18N.currentLang : 'zh';
+                el.textContent = bannerTexts[lang] || bannerTexts.zh;
+            }
+            if (document.readyState === 'loading')
+                document.addEventListener('DOMContentLoaded', applyBannerText);
+            else
+                applyBannerText();
+            document.addEventListener('languagechange', applyBannerText);
+        })();
     </script>
     <script src="checkin.js"></script>
 </body>
