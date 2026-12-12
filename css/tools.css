@@ -1,0 +1,363 @@
+/* 工具子页配色变量：浅色为默认，深色跟随主站 data-theme */
+:root
+{
+    --tool-bg: snow;
+    --tool-surface: #ffffff;
+    --tool-border: lightgray;
+    --tool-border-light: #dee2e6;
+    --tool-text: #212529;
+    --tool-heading: #1f2937;
+    --tool-muted: #6b7280;
+    --tool-input-border: darkgray;
+    --tool-btn: darkcyan;
+    --tool-btn-hover: #0f8b8b;
+    --tool-nav-bg: #1f2937;
+    --tool-nav-fg: #ffffff;
+    --tool-nav-hover: #dc2626;
+    --tool-select-bg: #374151;
+    --tool-select-border: #4b5563;
+    --tool-select-hover: #4b5563;
+    --tool-qr-bg: #ffffff;
+}
+
+[data-theme="dark"]
+{
+    --tool-bg: #16181d;
+    --tool-surface: #262a33;
+    --tool-border: #4b5563;
+    --tool-border-light: #3a414d;
+    --tool-text: #d1d5db;
+    --tool-heading: #f3f4f6;
+    --tool-muted: #9ca3af;
+    --tool-input-border: #4b5563;
+    --tool-btn: #138b8b;
+    --tool-btn-hover: #0f8b8b;
+    --tool-nav-bg: #0f1115;
+    --tool-nav-fg: #ffffff;
+    --tool-nav-hover: #dc2626;
+    --tool-select-bg: #374151;
+    --tool-select-border: #4b5563;
+    --tool-select-hover: #4b5563;
+    /* 容器跟随主题；二维码图片本身仍由 JS 固定白底黑码以保证可扫描 */
+    --tool-qr-bg: #262a33;
+}
+
+body
+{
+    background: var(--tool-bg);
+    color: var(--tool-text);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* 工具顶部导航条 */
+.tool-navbar
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--tool-nav-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 48px;
+    z-index: 1000;
+}
+
+.tool-nav-back
+{
+    color: var(--tool-nav-fg);
+    text-decoration: none;
+    font-size: 24px;
+    padding: 8px;
+    transition: color 0.2s;
+}
+
+.tool-nav-back:hover
+{
+    color: var(--tool-nav-hover);
+}
+
+.tool-nav-placeholder
+{
+    width: 40px;
+}
+
+.tool-nav-fullscreen
+{
+    position: relative;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: var(--tool-nav-fg);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+/* 纯 CSS 四角图标，不依赖字体字形：未全屏=四角朝外框住内容（进入全屏）*/
+.tool-nav-fullscreen::before
+{
+    content: "";
+    position: absolute;
+    inset: 7px;
+    background:
+        linear-gradient(currentColor, currentColor) left top / 7px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) left top / 2px 7px no-repeat,
+        linear-gradient(currentColor, currentColor) right top / 7px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) right top / 2px 7px no-repeat,
+        linear-gradient(currentColor, currentColor) left bottom / 7px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) left bottom / 2px 7px no-repeat,
+        linear-gradient(currentColor, currentColor) right bottom / 7px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) right bottom / 2px 7px no-repeat;
+}
+
+/* 已全屏=四个 L 角朝内、角尖相对，中心留出十字形空区（退出全屏视觉，形似十字路口）*/
+html:fullscreen .tool-nav-fullscreen::before
+{
+    background:
+        linear-gradient(currentColor, currentColor) 6px 0 / 2px 8px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 6px / 8px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) 10px 0 / 2px 8px no-repeat,
+        linear-gradient(currentColor, currentColor) 10px 6px / 8px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) 0 10px / 8px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) 6px 10px / 2px 8px no-repeat,
+        linear-gradient(currentColor, currentColor) 10px 10px / 8px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) 10px 10px / 2px 8px no-repeat;
+}
+
+.tool-nav-fullscreen:hover
+{
+    color: var(--tool-nav-hover);
+}
+
+.tool-nav-title
+{
+    flex: 1;
+    text-align: center;
+}
+
+.tool-nav-title select
+{
+    background: var(--tool-select-bg);
+    color: var(--tool-nav-fg);
+    border: 1px solid var(--tool-select-border);
+    padding: 8px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.tool-nav-title select:hover
+{
+    background: var(--tool-select-hover);
+}
+
+/* 页面内容区域 */
+body > .card
+{
+    margin: 64px 16px;
+}
+
+.card
+{
+    background: var(--tool-surface);
+    max-width: 400px;
+    width: 100%;
+    padding: 20px 18px;
+    border: 1px solid var(--tool-border);
+}
+
+h1
+{
+    margin: 0 0 16px 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--tool-heading);
+}
+
+.sub
+{
+    color: var(--tool-muted);
+}
+
+/* ID 输入与生成按钮 */
+.token-form
+{
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* 记住 ID / 清除记录 */
+.token-options
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 12px 0;
+}
+
+.remember-label
+{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--tool-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.remember-label input
+{
+    margin: 0;
+    cursor: pointer;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--tool-btn);
+}
+
+#clearBtn
+{
+    background: var(--tool-surface);
+    color: var(--tool-muted);
+    border: 1px solid var(--tool-input-border);
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#clearBtn:hover
+{
+    background: var(--tool-border-light);
+}
+
+#clearBtn[hidden]
+{
+    display: none;
+}
+
+#idInput
+{
+    flex: 1;
+    min-width: 0;
+    padding: 10px 8px;
+    border: 1px solid var(--tool-input-border);
+    font-size: 0.9rem;
+    background: var(--tool-surface);
+    color: var(--tool-text);
+}
+
+#idInput:focus
+{
+    outline: none;
+    border-color: var(--tool-btn);
+}
+
+#generateBtn
+{
+    background: var(--tool-btn);
+    color: #ffffff;
+    border: 1px solid var(--tool-input-border);
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#generateBtn:hover
+{
+    background: var(--tool-btn-hover);
+}
+
+.qrcode-box
+{
+    background: var(--tool-qr-bg);
+    border: 1px solid var(--tool-border-light);
+    padding: 16px;
+    margin: 12px 0 0 0;
+    text-align: center;
+    height: 264px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.qrcode-hint
+{
+    color: var(--tool-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.qrcode-hint[hidden]
+{
+    display: none;
+}
+
+#qrcode
+{
+    display: inline-block;
+    background: #ffffff;
+    padding: 20px;
+    line-height: 0;
+}
+
+#qrcode[hidden]
+{
+    display: none;
+}
+
+/* 10 秒倒计时进度条（方角、线性、无动画曲线）*/
+.qr-progress
+{
+    width: 240px;
+    height: 6px;
+    background: var(--tool-border-light);
+    border: 1px solid var(--tool-border);
+}
+
+.qr-progress[hidden]
+{
+    display: none;
+}
+
+.qr-progress-bar
+{
+    width: 100%;
+    height: 100%;
+    background: var(--tool-btn);
+}
+
+/* 全屏模式 */
+body.fullscreen-mode
+{
+    align-items: center;
+}
+
+body.fullscreen-mode > .card
+{
+    max-width: none;
+    width: auto;
+    border: none;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+body.fullscreen-mode > .card > h1
+{
+    display: none;
+}
