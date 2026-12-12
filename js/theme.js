@@ -70,7 +70,7 @@ const Theme = {
         }
         catch (e)
         {
-            // 跳转或尚未加载
+            // 跨域或尚未加载
         }
     },
 
@@ -177,3 +177,4 @@ if (document.readyState === 'loading')
 else
 
     Theme.init();
+
