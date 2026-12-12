@@ -2,119 +2,45 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <script>(function(){var d=document.documentElement;d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},2500);var t;try{var s=localStorage.getItem('mtc_theme');var m=(s==='light'||s==='dark'||s==='auto')?s:'auto';t=m==='auto'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.setAttribute('data-theme',t);}catch(e){}d.style.backgroundColor=t==='dark'?'#16181d':'#ffe4e1';})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title data-i18n-title="tool.checkin">MTC - 自助打卡</title>
-    <link rel="stylesheet" href="checkin.css">
-    <style>
-        /* 安全升级横幅：位于顶部导航条下方 */
-        body
-        {
-            flex-direction: column;
-            align-items: center;
-        }
-
-        body > .card
-        {
-            margin: 16px 16px 64px;
-        }
-
-        .security-banner
-        {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            box-sizing: border-box;
-            margin-top: 48px;
-            padding: 10px 16px;
-            background: #fff8e6;
-            border-bottom: 1px solid #f0d9a8;
-            color: #8a5a00;
-            font-size: 0.85rem;
-            line-height: 1.5;
-            text-align: center;
-        }
-
-        .security-banner-icon
-        {
-            flex-shrink: 0;
-            width: 16px;
-            height: 16px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        body.fullscreen-mode .security-banner
-        {
-            display: none;
-        }
-    </style>
-    <script src="qrcode.js"></script>
+    <title data-i18n-title>MTC - Portal Token</title>
+    <link rel="stylesheet" href="../css/tools.css?v=9.1">
+    <script src="../js/theme.js?v=4.2"></script>
+    <script src="../tools/qrcode.js"></script>
+    <script src="../js/i18n-v8.js?v=8.0"></script>
 </head>
 <body>
     <!-- 工具顶部导航条 -->
     <div class="tool-navbar">
-        <a href="../tool.html" class="tool-nav-back" title="返回工具页面" data-i18n-tooltip="tool.back">←</a>
+        <a href="../tool.html" class="tool-nav-back" title="Back to Tools" data-i18n-tooltip>←</a>
         <div class="tool-nav-title">
             <select onchange="window.location.href=this.value">
-                <option value="checkin.html" selected data-i18n="tool.checkin">自助打卡</option>
-                <option value="now.html" data-i18n="tool.now">现在时间</option>
-                <option value="timer.html" data-i18n="tool.timer">计时器</option>
-                <option value="random.html" data-i18n="tool.random">随机抽选</option>
-            </select>
+                <option value="checkin.html" selected data-i18n>Portal Token</option>
+                <option value="now.html" data-i18n>Current Time</option>
+                <option value="timer.html" data-i18n>Timer</option>
+                <option value="random.html" data-i18n>Random Picker</option></select>
         </div>
-        <span class="tool-nav-fullscreen" id="fullscreenBtn" onclick="toggleFullscreen()" title="全屏" data-i18n-tooltip="tool.fullscreen">⛶</span>
+        <span class="tool-nav-fullscreen" id="fullscreenBtn" onclick="toggleFullscreen()" title="Fullscreen" data-i18n-tooltip></span>
     </div>
 
-    <!-- 安全升级横幅：位于顶部导航条下方 -->
-    <div class="security-banner" role="status">
-        <svg class="security-banner-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3z"></path>
-            <path d="M12 8v4.5M12 15.5h.01"></path>
-        </svg>
-        <span class="security-banner-text" id="securityBannerText">本认证服务即将在十二月十二日十二时进行更新，届时请手动输入合法获得的令牌。</span>
-    </div>
     <div class="card">
-        <h1 data-i18n="checkin.title">自助打卡</h1>
-        <div class="sub" data-i18n="checkin.sub">技术由山川实现，且仅限山川本人使用。</div>
+<div class="token-form">
+            <input type="text" id="idInput" data-i18n-placeholder placeholder="Enter your ID" autocomplete="off">
+            <button id="generateBtn" data-i18n>Generate Token</button></div>
 
-        <div class="toggle-row">
-            <button id="switchToABtn" class="toggle-btn active">A<br><span>2023021815</span></button>
-            <button id="switchToBBtn" class="toggle-btn">B<br><span>2025021534</span></button>
-            <button id="switchToCBtn" class="toggle-btn">C<br><span>2025021513</span></button>
-        </div>
-
-        <div class="status-bar">
-            <div class="status-left">
-                <div class="status-text" id="statusText" data-i18n="checkin.loading">加载时段...</div>
-                <div class="status-desc" id="statusDesc"></div>
-            </div>
-            <div class="real-datetime" id="realDateTimeDisplay">--:--:--</div>
-        </div>
+        <div class="token-options">
+            <label class="remember-label">
+                <input type="checkbox" id="rememberCheck">
+                <span data-i18n>Remember this ID</span></label>
+            <button type="button" id="clearBtn" class="clear-btn" data-i18n hidden>Clear saved ID</button></div>
 
         <div class="qrcode-box">
-            <div id="qrcode"></div>
+            <div class="qrcode-hint" id="qrcodeHint" data-i18n>Enter your ID and tap Generate Token to see the QR code</div>
+<div id="qrcode" hidden></div>
+            <div class="qr-progress" id="qrProgress" hidden><div class="qr-progress-bar" id="qrProgressBar"></div></div>
         </div>
-
-        <div class="time-stamp" id="timeInfo" data-i18n="checkin.timestamp">
-            ⏱️ 当前时间戳: 加载中...
-        </div>
-
-        <button id="refreshBtn" data-i18n="checkin.refresh">刷新二维码 (10s)</button>
-
-        <div class="note">
-            <span data-i18n="checkin.note1">⚠️ 21:30开始打卡，22:00后迟到，22:15通道关闭。</span><br>
-            <span data-i18n="checkin.note2">⚠️ QR码有效期十秒，会自动刷新，如过期也可以手动刷新。</span><br>
-            <span data-i18n="checkin.note3">⚠️ 非必要不要选择C打卡，这只是节假日时的特殊通道。</span><br>
-            <span data-i18n="checkin.note4">⚠️ 请勿给已请假的人员打卡，以及非指定地点打卡。</span>
-        </div>
-        <div class="footer" data-i18n="checkin.footer">请注意，非专业人员请勿随意操作。</div>
     </div>
-    <script src="../js/i18n.js"></script>
     <script>
         function toggleFullscreen() {
             if (!document.fullscreenElement) {
@@ -127,34 +53,12 @@
         document.addEventListener('fullscreenchange', function() {
             const btn = document.getElementById('fullscreenBtn');
             if (document.fullscreenElement) {
-                btn.title = I18N.t('tool.exitFullscreen');
+                btn.title = I18N.t('Exit Fullscreen');
             } else {
-                btn.title = I18N.t('tool.fullscreen');
+                btn.title = I18N.t('Fullscreen');
             }
         });
     </script>
-    <script>
-        /* 横幅文案：跟随站点语言（简中 / 英文） */
-        (function ()
-        {
-            var bannerTexts = {
-                zh: '本认证服务即将在十二月十二日十二时进行更新，届时请手动输入合法获得的令牌。',
-                en: 'This authentication service will be updated on December 12 at 12:00. Please manually enter a valid token obtained legitimately at that time.'
-            };
-            function applyBannerText()
-            {
-                var el = document.getElementById('securityBannerText');
-                if (!el) return;
-                var lang = (typeof I18N !== 'undefined' && I18N.currentLang) ? I18N.currentLang : 'zh';
-                el.textContent = bannerTexts[lang] || bannerTexts.zh;
-            }
-            if (document.readyState === 'loading')
-                document.addEventListener('DOMContentLoaded', applyBannerText);
-            else
-                applyBannerText();
-            document.addEventListener('languagechange', applyBannerText);
-        })();
-    </script>
-    <script src="checkin.js"></script>
+    <script src="../js/checkin.js?v=11.4"></script>
 </body>
 </html>
